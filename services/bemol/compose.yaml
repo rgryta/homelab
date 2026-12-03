@@ -39,6 +39,9 @@ services:
     container_name: bemol-worker
     command: celery -A bemol.worker worker --concurrency=1 --loglevel=info
     env_file: .env
+    environment:
+      BEMOL_SING_ENABLED: "true"
+      BEMOL_SING_WITNESS: "true"
     labels:
       - traefik.enable=false
       - autoheal=true
